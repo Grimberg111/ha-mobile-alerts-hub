@@ -11,7 +11,7 @@ A Home Assistant integration for [Mobile Alerts](https://mobile-alerts.eu/) sens
 
 ## Requirements
 
-- Home Assistant 2026.3 or newer.
+- Home Assistant 2026.11 or newer.
 - The 12-character sensor ID of each Mobile Alerts sensor, printed on the device.
 - Optional: the phone ID from the Mobile Alerts app, to receive the alert flags you set up in the app.
 

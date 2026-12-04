@@ -9,5 +9,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Grimberg111/ha-mobile-alerts-hub/issues",
   "requirements": [],
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
