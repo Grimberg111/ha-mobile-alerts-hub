@@ -1,6 +1,7 @@
 {
   "domain": "mobile_alerts_hub",
   "name": "Mobile Alerts Hub",
+  "categories": ["sensors.temperature_humidity", "weather_alerts"],
   "codeowners": ["@Grimberg111"],
   "config_flow": true,
   "documentation": "https://github.com/Grimberg111/ha-mobile-alerts-hub",
