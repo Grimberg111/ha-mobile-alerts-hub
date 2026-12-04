@@ -1,0 +1,71 @@
+{
+  "title": "Mobile Alerts Hub",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Create Mobile Alerts hub",
+        "description": "Set up a Mobile Alerts hub. Once created, use \"Add sensor\" on the hub's integration page to add your sensors.",
+        "data": {
+          "device_name": "Hub name",
+          "phone_id": "Phone ID (optional)",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "phone_id": "Optional. Enables the alert flags you set up in the Mobile Alerts app. Shared by all sensors of this hub.",
+          "scan_interval": "Use 20 seconds or more to remain within the documented limit of three requests per sensor per minute."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This hub is already configured."
+    }
+  },
+  "config_subentries": {
+    "sensor": {
+      "entry_type": "Sensor",
+      "initiate_flow": {
+        "user": "Add sensor"
+      },
+      "step": {
+        "user": {
+          "title": "Add sensor",
+          "description": "Enter the 12-character sensor ID printed on the device.",
+          "data": {
+            "device_id": "Sensor ID",
+            "name": "Name",
+            "area_id": "Area"
+          },
+          "data_description": {
+            "device_id": "12 hexadecimal characters, for example 0B1234567890.",
+            "name": "Optional. Defaults to the sensor ID.",
+            "area_id": "Optional. The area to place the sensor's device in."
+          }
+        }
+      },
+      "error": {
+        "invalid_device_id": "The sensor ID must contain exactly 12 hexadecimal characters.",
+        "device_not_found": "The Mobile Alerts service does not know this sensor ID. Check the ID, and that the sensor has reported in the Mobile Alerts app.",
+        "rate_limited": "The API rate limit was reached. Wait a few minutes and try again.",
+        "cannot_connect": "Could not reach the Mobile Alerts service. Check your network connection and try again."
+      },
+      "abort": {
+        "already_configured": "This sensor is already added to a Mobile Alerts hub."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hub settings",
+        "data": {
+          "phone_id": "Phone ID (optional)",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "phone_id": "Add a phone ID to expose warning flags, or clear it to remove them.",
+          "scan_interval": "Use 20 seconds or more."
+        }
+      }
+    }
+  }
+}
